@@ -1,0 +1,49 @@
+{
+  "name": "AI Voice Outbound Call via Twilio",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manualTrigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "resource": "call",
+        "operation": "create",
+        "from": "+15550000000",
+        "to": "+15551234567",
+        "additionalFields": {
+          "url": "https://agentic-bcd09b51.vercel.app/api/voice",
+          "method": "GET"
+        }
+      },
+      "id": "twilioCall",
+      "name": "Twilio Make Call",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 3,
+      "credentials": {
+        "twilioApi": {
+          "id": "replace-with-your-credential-id",
+          "name": "Twilio account"
+        }
+      },
+      "position": [560, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Twilio Make Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
